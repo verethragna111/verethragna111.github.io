@@ -1,84 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>BME Project | Verethragna111</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="project-style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hodgkin-Huxley Simulator on CUDA | Verethragna111</title>
+  <meta name="theme-color" content="#07060c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
 </head>
-<body>
+<!-- data-project must match the id in assets/js/projects.js -->
+<body data-root="../" data-project="bme">
 
-    <div id="stars"></div>
-    <div id="stars2"></div>
-    <div id="stars3"></div>
+  <header id="site-header"></header>
 
-    <header class="project-header">
-        <h1>Hodgkin-Huxley Model with MATLAB and CUDA</h1>
-        <div class="nav-links">
-            <a href="../index.html">← Back to Home</a> | 
-            <a href="https://github.com/verethragna111/BME-Educational-Software" target="_blank">View on GitHub</a>
-        </div>
-    </header>
+  <main>
+    <!-- Title, status, stack and links are filled in from projects.js -->
+    <div id="project-hero"></div>
 
-    <main class="container">
-        <section class="project-section">
-            <h2>Project Overview</h2>
-            <p>
-                This project commenced because I participated in a pilot course in my University. This course was focused on ITM students developing projects and systems alongside BME students. The aim of this project was to develop a learning platform for BME students to study and practice developing software with a focus on scalability, maintainability and upgradability. For ITM students, the goal was to get hands-on experience developing programs for BME purposes. Also, to start learning how to develop CUDA kernels for computing optimization.
-            </p>
-        </section>
+    <div class="article">
+      <section class="panel">
+        <h2>Overview</h2>
+        <p>
+          This project started from a pilot course at my university, where ITM students developed
+          projects and systems alongside BME students. The aim was to build a learning platform for BME
+          students to study and practice software development with a focus on scalability,
+          maintainability and upgradability.
+        </p>
+        <p>
+          For ITM students, the goal was to get hands-on experience developing programs for biomedical
+          purposes — and to start learning how to write CUDA kernels for compute optimization.
+        </p>
+      </section>
 
-        <section class="project-section">
-            <h2>System Design</h2>
-            <p>
-                The software follows a modular design. Each component is structured into separate files that handle specific responsibilities. Modularity allows a clear separation between the user interface, backend, utility functions and GPU optimization.
-            <div class="images">
-                <img src="../images/BME/BME-design.png" alt="System Design">
-            </div>
-        </section>
-        
-        <section class="project-section">
-            <h2>GPU Acceleration in MATLAB</h2>
-            <p>
-                MATLAB's capabilities can be extended with GPU acceleration using NVIDIA graphics cards. This can be done through high-level functions with `gpuArray` or by integrating custom CUDA kernels via MEX interfaces for low-level control. In this project, we opted for the low-level approach with NVIDIA CUDA to maximize performance, which requires a CUDA-compatible GPU and the NVIDIA CUDA Toolkit.
-            </p>
-        </section>
+      <section class="panel">
+        <h2>System Design</h2>
+        <p>
+          The software follows a modular design. Each component lives in its own file with a specific
+          responsibility, giving a clear separation between the user interface, backend, utility
+          functions and GPU optimization.
+        </p>
+        <figure class="figure">
+          <img src="../images/BME/BME-design.png" alt="System design diagram">
+          <figcaption>FIG.01 — module layout</figcaption>
+        </figure>
+      </section>
 
-        <section class="project-section">
-            <h2>CUDA Implementation for the Voltage Experiment</h2>
-            <p>
-                The GPU module was specifically developed for the Voltage experiment and is encapsulated in ‘voltage_kernel.cu’. To benchmark performance, we created a temporary backend to compare the execution time of the GPU-accelerated code against the CPU-based implementation. The CUDA code is structured as follows:
-            </p>
-            <h3>Device Functions</h3>
-            <p>
-                These functions are executed on the GPU and replace the standard MATLAB support functions, allowing the kernel to perform calculations independently.
-            </p>
-            <div class="images">
-                <img src="../images/BME/BME-device.png" alt="Device Functions">
-            </div>
+      <section class="panel">
+        <h2>GPU Acceleration in MATLAB</h2>
+        <p>
+          MATLAB can be extended with GPU acceleration on NVIDIA cards, either through high-level
+          <code>gpuArray</code> functions or by integrating custom CUDA kernels via MEX interfaces for
+          low-level control. This project takes the low-level route with NVIDIA CUDA to maximize
+          performance, which requires a CUDA-compatible GPU and the NVIDIA CUDA Toolkit.
+        </p>
+      </section>
 
-            <h3>Kernel Code</h3>
-            <p>
-                The kernel is the core of the GPU code, replacing the main processing loop to enable parallel execution on the GPU.
-            </p>
-            <div class="images">
-                <img src="../images/BME/BME-Kernel.png" alt="Kernel Code">
-            </div>
+      <section class="panel">
+        <h2>CUDA Implementation</h2>
+        <p>
+          The GPU module was developed for the Voltage experiment and is encapsulated in
+          <code>voltage_kernel.cu</code>. To benchmark performance, a temporary backend compares the
+          execution time of the GPU-accelerated code against the CPU implementation.
+        </p>
 
-            <h3>MEX Wrapper</h3>
-            <p>
-                The MEX wrapper integrates the CUDA code into a MATLAB-callable function. It manages memory allocation on the GPU, sets up the execution grid and block sizes, and handles data transfer between the GPU and the MATLAB environment.
-            </p>
-            <div class="images">
-                <img src="../images/BME/BME-MexCUDA.png" alt="MEX Wrapper">
-            </div>
-        </section>
-    </main>
+        <h3>Device Functions</h3>
+        <p>
+          Executed on the GPU, these replace the standard MATLAB support functions so the kernel can
+          perform its calculations independently.
+        </p>
+        <figure class="figure">
+          <img src="../images/BME/BME-device.png" alt="CUDA device functions">
+          <figcaption>FIG.02 — __device__ functions</figcaption>
+        </figure>
 
-    <footer>
-        <p>&copy; 2025 Verethragna111</p>
-    </footer>
+        <h3>Kernel</h3>
+        <p>
+          The core of the GPU code: it replaces the main processing loop to enable parallel execution
+          on the GPU.
+        </p>
+        <figure class="figure">
+          <img src="../images/BME/BME-Kernel.png" alt="CUDA kernel code">
+          <figcaption>FIG.03 — __global__ kernel</figcaption>
+        </figure>
 
+        <h3>MEX Wrapper</h3>
+        <p>
+          Integrates the CUDA code into a MATLAB-callable function. It manages GPU memory allocation,
+          sets up the grid and block sizes, and handles data transfer between the GPU and MATLAB.
+        </p>
+        <figure class="figure">
+          <img src="../images/BME/BME-MexCUDA.png" alt="MEX wrapper code">
+          <figcaption>FIG.04 — mexFunction entry point</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <nav id="project-nav" aria-label="More projects"></nav>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/projects.js"></script>
+  <script src="../assets/js/main.js"></script>
 </body>
 </html>

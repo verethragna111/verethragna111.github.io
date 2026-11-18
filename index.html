@@ -1,59 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verethragna111 | Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verethragna111 | Portfolio</title>
+  <meta name="description" content="Project portfolio of Verethragna111 — HPC, GPU computing and LLMs.">
+  <meta name="theme-color" content="#07060c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body>
+<body data-root="">
 
-    <div id="stars"></div>
-    <div id="stars2"></div>
-    <div id="stars3"></div>
+  <header id="site-header"></header>
 
-    <header>
-        <h1>Verethragna111</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                Welcome! I'm a passionate developer. Here you'll find my projects. I enjoy learning new technologies particularly HPC and LLMs. 
-            </p>
-        </section>
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="project-list">
-            <div class="project">
-                <h3>MATLAB simulation of a Hodgkin-Huxley model optimized with CUDA </h3>
-                <p>A software to run a Hodgkin-Huxley model simulation in MATLAB. The code contains a CUDA KERNEL code to run the simulation in an NVIDIA GPU as a MEX function for MATLAB</p>
-                <a href="https://github.com/verethragna111/BME-Educational-Software" target="_blank">View on GitHub</a>
-                
-                <a href="/projects/bme.html">Project Details</a>
-            </div>
-            <!-- Add more projects as needed -->
-            </div>
-        </section>
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>
-                Email: <a href="mailto:i.hidalgopower@outlook.com">i.hidalgopower@outlook.com</a>
-            </p>
-            <p>
-                GitHub: <a href="https://github.com/verethragna111" target="_blank">verethragna111</a>
-            </p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2025 Verethragna111</p>
-    </footer>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <span class="label">// portfolio.sys — v2.0</span>
+      <h1 class="glitch" data-text="VERETHRAGNA111">VERETHRAGNA<em>111</em></h1>
+      <p class="tagline">
+        Developer building things at the edge of <span class="hl">high-performance computing</span>,
+        GPUs and <span class="hl">large language models</span>. This is the index of everything I ship.
+      </p>
+      <p class="terminal-line">&gt; ./list_projects --all <span class="cursor"></span></p>
+      <div class="actions">
+        <a class="btn" href="#projects">BROWSE PROJECTS</a>
+        <a class="btn btn-ghost" href="https://github.com/verethragna111" target="_blank" rel="noopener">GITHUB ↗</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="section-head">
+        <span class="idx">01</span><h2>About</h2><span class="rule"></span>
+      </div>
+      <div class="panel about-grid">
+        <div>
+          <p>
+            Welcome! I'm a passionate developer. Here you'll find my projects — finished,
+            in progress and the ones still on the drawing board.
+          </p>
+          <p>
+            I enjoy learning new technologies, particularly <strong>HPC</strong> and <strong>LLMs</strong>:
+            squeezing performance out of hardware and building systems that think.
+          </p>
+        </div>
+        <dl class="stats">
+          <div><dt>FOCUS</dt><dd>HPC · GPU · LLMs</dd></div>
+          <div><dt>STACK</dt><dd>CUDA · C/C++ · Python · MATLAB</dd></div>
+          <div><dt>STATUS</dt><dd>Building</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (rendered from assets/js/projects.js) ============ -->
+    <section id="projects">
+      <div class="section-head">
+        <span class="idx">02</span><h2>Projects</h2><span class="rule"></span>
+      </div>
+      <div class="grid-toolbar">
+        <div id="project-filters" role="group" aria-label="Filter projects by status"></div>
+        <span id="project-count"></span>
+      </div>
+      <div id="project-grid"></div>
+      <noscript><p class="empty">&gt; enable JavaScript to load the project index_</p></noscript>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="section-head">
+        <span class="idx">03</span><h2>Contact</h2><span class="rule"></span>
+      </div>
+      <div class="panel">
+        <ul class="contact-list">
+          <li><span class="label">email</span><a href="mailto:i.hidalgopower@outlook.com">i.hidalgopower@outlook.com</a></li>
+          <li><span class="label">github</span><a href="https://github.com/verethragna111" target="_blank" rel="noopener">github.com/verethragna111</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
